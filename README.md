@@ -1,58 +1,63 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Mini LMS (Laravel + Filament + Livewire)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Production-style Mini Learning Management System: Filament admin for content teams, public catalog and student experience powered by Livewire, Breeze authentication for students, and Pest tests.
 
-## About Laravel
+## Requirements
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- PHP **8.3+**
+- Composer
+- Node.js + npm (for Vite / Tailwind / Plyr)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Setup
 
 ```bash
-composer require laravel/boost --dev
+git clone <your-repo-url> mini-lms
+cd mini-lms
+composer install
+cp .env.example .env
+php artisan key:generate
 
-php artisan boost:install
+# SQLite (default .env)
+touch database/database.sqlite
+
+php artisan migrate --seed
+npm install
+npm run build
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Run tests (SQLite in-memory via `phpunit.xml`):
 
-## Contributing
+```bash
+php artisan test
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Format code:
 
-## Code of Conduct
+```bash
+./vendor/bin/pint
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Default credentials (after `db:seed`)
 
-## Security Vulnerabilities
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+| Role                        | Email              | Password   |
+| --------------------------- | ------------------ | ---------- |
+| Filament admin              | `admin@admin.com`  | `password` |
+| Sample student (documented) | `student@test.com` | `password` |
 
-## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+The seeder creates **19** random student accounts (plus the documented `student@test.com` account above), for **20** student users total, each with varied enrollments and lesson progress.
+
+Admin panel URL: `**/admin`** (Filament). Student app: `**/courses**`, `**/courses/{slug}**`, mock enrollment checkout at `**/courses/{slug}/enroll**` (auth required: guests are sent to **login** or **register** first, then redirected here), lesson player at `**/courses/{slug}/lessons/{lesson-slug}**` (auth + enrollment required). Mock checkout uses a sample card number starting with **4242** (prefilled); no real payment.
+
+When a student marks **every published lesson** in a course as complete, a **certificate** row is created and they can open it at `**/certificates/{uuid}**` (signed-in owner only), from the lesson page banner, course page, or **Dashboard → Certificates**.
+
+## Environment
+
+- `APP_URL` should match your local host when testing redirects and Filament assets.
+- Default `DB_CONNECTION=sqlite` with `DB_DATABASE=/absolute/path/to/database/database.sqlite` works for local dev.
+
+## Documentation
+
+See [DECISIONS.md](DECISIONS.md) for trade-offs, Livewire boundaries, and schema notes.

@@ -21,6 +21,7 @@ class InstructorFactory extends Factory
             'name' => $this->faker->name(),
             'bio' => $this->faker->paragraph(),
             'avatar' => null,
+            'website' => $this->faker->optional()->url(),
         ];
     }
 }

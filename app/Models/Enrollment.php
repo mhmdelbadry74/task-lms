@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Enrollment extends Model
 {
     use HasFactory;
+
     protected $fillable = [
 
         'user_id',
@@ -24,18 +25,5 @@ class Enrollment extends Model
     public function course()
     {
         return $this->belongsTo(Course::class);
-    }
-
-    public function enrollments()
-    {
-        return $this->hasMany(Enrollment::class);
-    }
-
-    public function students()
-    {
-        return $this->belongsToMany(
-            User::class,
-            'enrollments'
-        )->withTimestamps();
     }
 }

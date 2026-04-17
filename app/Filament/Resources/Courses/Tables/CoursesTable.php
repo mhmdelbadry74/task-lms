@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Courses\Tables;
 
+use App\Models\Course;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -35,10 +36,16 @@ class CoursesTable
                 TextColumn::make('thumbnail')
                     ->searchable(),
                 ImageColumn::make('cover_image'),
+                IconColumn::make('has_promo_video')
+                    ->label('Preview video')
+                    ->boolean()
+                    ->getStateUsing(fn (Course $record): bool => filled($record->promo_video_url)),
                 TextColumn::make('rating')
                     ->numeric()
                     ->sortable(),
                 IconColumn::make('is_featured')
+                    ->boolean(),
+                IconColumn::make('is_published')
                     ->boolean(),
                 TextColumn::make('created_at')
                     ->dateTime()

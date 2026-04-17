@@ -2,11 +2,13 @@
 
 namespace Database\Factories;
 
-use App\Models\Course;
-use Illuminate\Database\Eloquent\Factories\Factory;
 use App\Models\Category;
-use App\Models\Level;
+use App\Models\Course;
 use App\Models\Instructor;
+use App\Models\Level;
+use App\Support\SampleVideoUrls;
+use Illuminate\Database\Eloquent\Factories\Factory;
+
 /**
  * @extends Factory<Course>
  */
@@ -37,12 +39,37 @@ class CourseFactory extends Factory
 
             'cover_image' => null,
 
-            'rating' => rand(3,5),
+            'promo_video_url' => SampleVideoUrls::random(),
+
+            'rating' => rand(3, 5),
 
             'target_audience' => $this->faker->sentence(),
 
             'is_featured' => false,
 
+            'is_published' => true,
+
         ];
+    }
+
+    public function draft(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'is_published' => false,
+        ]);
+    }
+
+    public function published(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'is_published' => true,
+        ]);
+    }
+
+    public function featured(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'is_featured' => true,
+        ]);
     }
 }

@@ -30,7 +30,7 @@ return new class extends Migration
 
             $table->unique([
                 'user_id',
-                'course_id'
+                'course_id',
             ]);
 
         });

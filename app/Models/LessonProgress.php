@@ -8,6 +8,9 @@ use Illuminate\Database\Eloquent\Model;
 class LessonProgress extends Model
 {
     use HasFactory;
+
+    protected $table = 'lesson_progress';
+
     protected $fillable = [
 
         'user_id',

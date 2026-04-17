@@ -3,8 +3,8 @@
 namespace App\Filament\Resources\Courses\Schemas;
 
 use Filament\Forms\Components\FileUpload;
-use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Schema;
 
@@ -34,6 +34,12 @@ class CourseForm
                     ->default(null),
                 FileUpload::make('cover_image')
                     ->image(),
+                TextInput::make('promo_video_url')
+                    ->label('Promo / trailer video URL')
+                    ->url()
+                    ->maxLength(2048)
+                    ->helperText('Optional MP4 URL shown on the public course page as a preview.')
+                    ->columnSpanFull(),
                 TextInput::make('rating')
                     ->required()
                     ->numeric()
@@ -42,6 +48,10 @@ class CourseForm
                     ->default(null)
                     ->columnSpanFull(),
                 Toggle::make('is_featured')
+                    ->required(),
+                Toggle::make('is_published')
+                    ->label('Published')
+                    ->default(true)
                     ->required(),
             ]);
     }
