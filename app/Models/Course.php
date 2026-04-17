@@ -51,6 +51,9 @@ class Course extends Model
             ->orderBy('order');
     }
 
-
+    public function enrollments()
+    {
+        return $this->hasMany(Enrollment::class);
+    }
 
 }
